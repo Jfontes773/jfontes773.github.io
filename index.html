@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jorge Fontes – Desenvolvedor front-end</title>
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor front-end em formação, com sites feitos para pequenos negócios: pizzaria, hamburgueria, churrascaria, empresa de limpeza e confeitaria. A página tem uma demonstração interativa no topo, lista de projetos, habilidades e contatos. Visual claro em azul cobalto, com modo escuro automático. Também pode ser chamado de site pessoal ou currículo online de programador.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#101828; --muted:#52607A; --line:#CFD8E6;
+  --accent:#2F4BFF; --accent-ink:#FFFFFF; --ok:#0E8F55; --code-bg:#101828; --code-ink:#D6E0F5;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1220; --surface:#151C2E; --ink:#E8EDF8; --muted:#9AA7C2; --line:#27314A;
+    --accent:#7C93FF; --accent-ink:#0D1220; --ok:#43D18C; --code-bg:#080C17; --code-ink:#C8D4F0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1220; --surface:#151C2E; --ink:#E8EDF8; --muted:#9AA7C2; --line:#27314A;
+  --accent:#7C93FF; --accent-ink:#0D1220; --ok:#43D18C; --code-bg:#080C17; --code-ink:#C8D4F0;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+header.top strong{font:700 1.15rem var(--display)}
+nav a{margin-left:1.25rem;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,6.5vw,4.6rem);font-weight:800;letter-spacing:-.02em;max-width:14ch}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:700;margin-bottom:1.5rem}
+h3{font-size:1.25rem;font-weight:700}
+.lead{max-width:56ch;color:var(--muted);font-size:1.15rem;margin:1.25rem 0 2rem}
+section{padding:3.5rem 0}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:.75rem 1.25rem;font:500 1rem var(--body);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+
+/* Demo: front e back */
+.demo{display:grid;grid-template-columns:1fr 1fr;margin-top:3rem;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.pane{padding:1.5rem;min-width:0}
+.pane h3{font-size:1rem;color:var(--muted);font-weight:500;margin-bottom:1rem}
+.pane.back{background:var(--code-bg);color:var(--code-ink);border-left:1.5px solid var(--line)}
+.pane.back h3{color:#8A98B8}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:1rem;display:grid;gap:.75rem}
+.card label{font-weight:500;font-size:.95rem}
+.card input{width:100%;font:inherit;padding:.6rem .75rem;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.toast{min-height:1.5rem;color:var(--ok);font-weight:500;font-size:.95rem}
+pre{margin:0;font:400 .9rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.status{color:#43D18C}
+.idle{color:#8A98B8}
+
+/* Projetos */
+.projects{display:grid;gap:1rem}
+.proj{display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;padding:1.5rem 0;border-top:1.5px solid var(--line)}
+.proj:last-child{border-bottom:1.5px solid var(--line)}
+.proj p{margin:.5rem 0 .75rem;color:var(--muted);max-width:60ch}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.tags li{font-size:.85rem;padding:.15rem .6rem;border-radius:99px;border:1.5px solid var(--line)}
+.links{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
+
+/* Habilidades */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.skills ul{margin:.75rem 0 0;padding-left:1.2rem;color:var(--muted)}
+.skills li{margin:.25rem 0}
+
+footer{padding:3rem 0 2rem;border-top:1.5px solid var(--line);color:var(--muted)}
+footer .big{font:700 clamp(1.6rem,4vw,2.4rem) var(--display);color:var(--ink);margin-bottom:1rem}
+
+@media (max-width:720px){
+  .demo,.skills{grid-template-columns:1fr}
+  .pane.back{border-left:0;border-top:1.5px solid var(--line)}
+  .proj{grid-template-columns:1fr}
+  .links{flex-direction:row;align-items:flex-start;gap:1rem}
+  nav a{margin:0 1rem 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <strong>Jorge Fontes</strong>
+    <nav aria-label="Seções"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#habilidades">Habilidades</a><a href="#contato">Contato</a></nav>
+  </header>
+
+  <main>
+    <section style="padding-top:2.5rem">
+      <h1>Sites que levam o cliente ao pedido.</h1>
+      <p class="lead">Sou desenvolvedor front-end em formação, com mais de 8 anos de experiência em vendas. Crio sites para pequenos negócios, com cardápio, carrinho e pedido pelo WhatsApp. Clique no botão abaixo para ver uma simulação de pedido.</p>
+      <div class="cta">
+        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn ghost" href="#contato">Falar comigo</a>
+      </div>
+
+      <div class="demo" aria-label="Demonstração de front-end e back-end">
+        <div class="pane front">
+          <h3>Front-end: o que a pessoa vê</h3>
+          <div class="card">
+            <label for="nome">Seu nome</label>
+            <input id="nome" type="text" value="Maria" autocomplete="off">
+            <button class="btn" id="enviar" type="button">Fazer pedido</button>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="pane back">
+          <h3>Servidor: simulação do que acontece por trás</h3>
+          <pre id="log"><span class="idle">Aguardando uma requisição…</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre mim</h2>
+      <p style="max-width:62ch;margin:0 0 1rem">Sou desenvolvedor front-end em formação e venho de mais de 8 anos na área comercial, como consultor, líder e gestor de equipe. Aprendi a ouvir o cliente e entender o que ele precisa, e hoje levo essa visão para o código.</p>
+      <p style="max-width:62ch;margin:0">Estudo programação no curso Full-Stack da DevClub e já criei sites para uma pizzaria, uma hamburgueria, uma churrascaria e uma empresa de limpeza, com cardápio, carrinho e pedido pelo WhatsApp. Sou técnico em Eletrônica, com formação como aprendiz do Senai, e hoje trabalho com instalação, testes e diagnóstico de baterias automotivas. Minha frase é “nunca ter medo de recomeçar”. Estou em transição de carreira.</p>
+    </section>
+
+    <section id="projetos">
+      <h2>Projetos</h2>
+      <div class="projects">
+        <article class="proj">
+          <div>
+            <h3>Pizzaria Gula</h3>
+            <p>Site com cardápio, carrinho, escolha de entrega ou retirada e pedido enviado direto para o WhatsApp da pizzaria.</p>
+            <ul class="tags"><li>Cliente</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="links"><a href="https://landingpagepizzaria.vercel.app/" target="_blank" rel="noopener">Ver site</a></div>
+        </article>
+        <article class="proj">
+          <div>
+            <h3>0305 Hamburgueria</h3>
+            <p>Cardápio por categorias, carrinho com total, formas de pagamento e pedido montado para o WhatsApp da loja. Parte de um template do curso, totalmente personalizado.</p>
+            <ul class="tags"><li>Cliente</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="links"><a href="https://jfontes773.github.io/hamburgueria-0305/" target="_blank" rel="noopener">Ver site</a><a href="https://github.com/Jfontes773/hamburgueria-0305" target="_blank" rel="noopener">Código no GitHub</a></div>
+        </article>
+        <article class="proj">
+          <div>
+            <h3>Albernaz Cleaning</h3>
+            <p>Site com várias páginas para uma empresa de limpeza nos Países Baixos, em neerlandês com versão em inglês.</p>
+            <ul class="tags"><li>Cliente</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Multilíngue</li></ul>
+          </div>
+          <div class="links"><a href="https://jfontes773.github.io/Albernaz_cleaning/" target="_blank" rel="noopener">Ver site</a><a href="https://github.com/Jfontes773/Albernaz_cleaning" target="_blank" rel="noopener">Código no GitHub</a></div>
+        </article>
+        <article class="proj">
+          <div>
+            <h3>Bozó Churrascaria e Pizzaria</h3>
+            <p>Landing page com cardápio, perguntas frequentes e botões de pedido por WhatsApp para uma churrascaria e pizzaria.</p>
+            <ul class="tags"><li>Cliente</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="links"><a href="https://jfontes773.github.io/landing_bozo/" target="_blank" rel="noopener">Ver site</a><a href="https://github.com/Jfontes773/landing_bozo" target="_blank" rel="noopener">Código no GitHub</a></div>
+        </article>
+        <article class="proj">
+          <div>
+            <h3>Aquela Fatia Confeitaria</h3>
+            <p>Modelo de landing page para uma confeitaria de bolos por encomenda, desenvolvido para apresentar à cliente. Contatos e depoimentos são ilustrativos.</p>
+            <ul class="tags"><li>Proposta</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="links"><a href="https://jfontes773.github.io/landing_aquela-fatia/" target="_blank" rel="noopener">Ver site</a><a href="https://github.com/Jfontes773/landing_aquela-fatia" target="_blank" rel="noopener">Código no GitHub</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="skills">
+        <div>
+          <h3>Front-end</h3>
+          <ul><li>HTML, CSS e JavaScript</li><li>Layout responsivo para celular</li><li>Carrinho e pedido por WhatsApp</li><li>Publicação no GitHub Pages e na Vercel</li></ul>
+        </div>
+        <div>
+          <h3>Ferramentas e experiência</h3>
+          <ul><li>Git e GitHub</li><li>Curso Full-Stack da DevClub, em andamento</li><li>Atendimento ao cliente, vendas e liderança de equipe</li><li>Sites multilíngues</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="big">Vamos construir algo juntos?</div>
+    <p>Escreva para <a href="mailto:fontesjorge253@gmail.com">fontesjorge253@gmail.com</a> ou me encontre no <a href="https://github.com/Jfontes773" target="_blank" rel="noopener">GitHub</a> e no <a href="https://www.linkedin.com/in/jorge-fontes-594772180" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('enviar'),log=document.getElementById('log'),
+      toast=document.getElementById('toast'),nome=document.getElementById('nome'),n=0;
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  btn.addEventListener('click',function(){
+    n++;
+    var cliente=esc(nome.value.trim()||'Visitante');
+    log.innerHTML='<span class="idle">POST /api/pedidos</span>\n<span class="idle">validando dados…</span>\n';
+    toast.textContent='';
+    setTimeout(function(){
+      log.innerHTML='<span class="idle">POST /api/pedidos</span>\n<span class="status">201 Created</span>\n{\n  "id": '+(1000+n)+',\n  "cliente": "'+cliente+'",\n  "status": "confirmado"\n}';
+      toast.textContent='Pedido #'+(1000+n)+' confirmado, '+cliente+'!';
+    },450);
+  });
+})();
+</script>
+</body>
+</html>
